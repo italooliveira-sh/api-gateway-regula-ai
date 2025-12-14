@@ -1,0 +1,16 @@
+server:
+  port: ${PORT:8081}
+spring:
+  application:
+    name: api-gateway-regula-ai
+  cloud:
+    gateway:
+        routes:
+          - id: regula-ai-backend-api
+            uri: ${BACKEND_SERVICE_URI:http://localhost:8080}
+            predicates:
+              - Path=/api/**
+          - id: swagger-documentacao
+            uri: ${BACKEND_SERVICE_URI:http://localhost:8080}
+            predicates:
+              - Path=/swagger-ui/**, /v3/api-docs/**
